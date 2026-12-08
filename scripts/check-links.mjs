@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
 const DIST = 'dist';
-const ORIGIN = 'https://packages.apt.zitzhen.cn';
+const ORIGIN = 'https://packages.kzhento.zitzhen.cn';
 
 function walk(dir) {
   const out = [];

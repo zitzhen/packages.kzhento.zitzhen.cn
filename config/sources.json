@@ -1,28 +1,17 @@
 {
   "site": {
-    "title": "ZGS Packages",
-    "shortTitle": "ZGS",
-    "baseUrl": "https://packages.apt.zitzhen.cn",
-    "locale": "en"
+    "title": "KzhenTo Packages",
+    "shortTitle": "KzhenTo",
+    "baseUrl": "https://packages.kzhento.zitzhen.cn",
+    "locale": "en",
+    "buildRepository": "https://github.com/zitzhen/kzhento-Software-Source"
   },
   "sources": [
     {
-      "id": "zgs",
-      "enabled": true,
-      "url": "https://apt.zitzhen.cn",
-      "label": "ZGS",
-      "origin": "ZIT Studio",
-      "suite": "stable",
-      "component": "main",
-      "arch": "amd64",
-      "logIndex": "https://apt.zitzhen.cn/log/",
-      "logRunsToScan": 30
-    },
-    {
       "id": "kzhento",
-      "enabled": false,
+      "enabled": true,
       "url": "https://apt.kzhento.zitzhen.cn",
-      "label": "kzhento",
+      "label": "KzhenTo",
       "origin": "ZIT Studio",
       "suite": "stable",
       "component": "main",

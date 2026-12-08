@@ -18,6 +18,9 @@ const stats = totals();
 const withProvenance = packages.filter((pkg) => pkg.build?.upstream).length;
 const baseUrl = source.url.replace(/\/$/, '');
 const summary = loadSummary();
+// The repository that builds the packages, kept in config/sources.json so the
+// site never hard-codes a GitHub URL in a template.
+const buildRepository = summary.site.buildRepository ?? '';
 ---
 
 <Base
@@ -48,6 +51,12 @@ const summary = loadSummary();
   <table class="meta">
     <tbody>
       <tr><th scope="row">{strings.misc.repository}</th><td><a href={baseUrl}>{baseUrl}</a></td></tr>
+      {buildRepository && (
+        <tr>
+          <th scope="row">Build repository</th>
+          <td><a href={buildRepository} rel="noopener">{buildRepository}</a></td>
+        </tr>
+      )}
       <tr><th scope="row">{strings.misc.origin}</th><td>{source.release.origin || '—'}</td></tr>
       <tr><th scope="row">{strings.misc.label}</th><td>{source.release.label || '—'}</td></tr>
       <tr><th scope="row">{strings.misc.suite}</th><td class="mono">{source.suite}</td></tr>
@@ -70,7 +79,7 @@ const summary = loadSummary();
   <ol>
     <li>
       An upstream GitHub repository containing a <code>debian/</code> directory is
-      added to the build manifest.
+      added to <code>Software.list</code> in the build repository.
     </li>
     <li>
       A CI run clones it, installs the build dependencies, and runs
@@ -78,8 +87,8 @@ const summary = loadSummary();
     </li>
     <li>
       The indexes (<code>Packages</code>, <code>Release</code>,
-      <code>InRelease</code>) are generated and signed, then everything is
-      published to object storage.
+      <code>InRelease</code>) are generated and signed with the repository key,
+      then everything is published to Cloudflare R2.
     </li>
   </ol>
   <p>

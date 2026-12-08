@@ -45,7 +45,7 @@ def test_parse_header_reads_the_leading_block(fixtures) -> None:
     header = _parse_header(text)
     assert header["upstream"] == "https://github.com/zitzhen/patchsplit"
     assert header["request"] == "(default branch)"
-    assert header["run"].endswith("/47116750217")
+    assert header["run"].endswith("/47128400663")
 
 
 def test_parse_footer_reads_the_summary() -> None:
@@ -82,7 +82,7 @@ def test_collect_build_records_maps_packages_to_runs(monkeypatch, fixtures) -> N
 
     monkeypatch.setattr("logs._fetch", fake_fetch)
 
-    records = collect_build_records("https://apt.zitzhen.cn/log/", runs_to_scan=1)
+    records = collect_build_records("https://apt.kzhento.zitzhen.cn/log/", runs_to_scan=1)
 
     assert "patchsplit" in records
     record = records["patchsplit"]
@@ -112,7 +112,7 @@ def test_a_failed_run_that_did_build_a_package_keeps_the_provenance(monkeypatch)
     partial = """upstream : https://github.com/zitzhen/GitTune
 request  : tag=v1.6.2
 commit   : abc123
-run      : https://github.com/zitzhen/ZGS/actions/runs/1
+run      : https://github.com/zitzhen/kzhento-Software-Source/actions/runs/1
 dpkg-deb: building package 'git-tune' in '../git-tune_1.6.2-3_amd64.deb'.
 ref      : tag=v1.6.2
 source   : deadbeef
@@ -167,8 +167,8 @@ def test_network_failures_degrade_to_empty(monkeypatch, url_fragment) -> None:
 
 def test_log_urls_are_built_from_the_run_directory(fixtures) -> None:
     """The published layout is /log/<date>-<run-id>/<owner>-<repo>.log."""
-    run_dir = "2026-12-03-47116750217"
-    url = f"https://apt.zitzhen.cn/log/{run_dir}/zitzhen-patchsplit.log"
-    assert url.startswith("https://apt.zitzhen.cn/log/")
+    run_dir = "2026-12-03-47128400663"
+    url = f"https://apt.kzhento.zitzhen.cn/log/{run_dir}/zitzhen-patchsplit.log"
+    assert url.startswith("https://apt.kzhento.zitzhen.cn/log/")
     assert url.split("/")[-2] == run_dir
     assert url.endswith(".log")
