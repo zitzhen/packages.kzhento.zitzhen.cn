@@ -15,21 +15,26 @@ data/
 ```jsonc
 {
   "generatedAt": "2026-12-08T14:14:13Z",
-  "site": { "title": "ZGS Packages", "baseUrl": "…", "locale": "en" },
+  "site": {
+    "title": "KzhenTo Packages",
+    "baseUrl": "…",
+    "locale": "en",
+    "buildRepository": "https://github.com/zitzhen/kzhento-Software-Source"
+  },
   "sources": [
     {
-      "id": "zgs",
-      "url": "https://apt.zitzhen.cn",
-      "label": "ZGS",
+      "id": "kzhento",
+      "url": "https://apt.kzhento.zitzhen.cn",
+      "label": "KzhenTo",
       "suite": "stable",
       "component": "main",
       "arch": "amd64",
       "release": {
         "origin": "ZIT Studio",
-        "label": "ZGS",
+        "label": "zhento-Software-Source",
         "codename": "stable",
-        "date": "Thu, 03 Dec 2026 13:41:50 +0000",
-        "description": "ZGS packages",
+        "date": "Thu, 03 Dec 2026 15:06:52 +0000",
+        "description": "zhento-Software-Source packages",
         "indexSha256": "…",     // digest of the Packages index that was read
         "releaseSha256": "…"    // digest of the Release file
       }

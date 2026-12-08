@@ -18,7 +18,7 @@ const baseUrl = source.url.replace(/\/$/, '');
 const keyCommand = `sudo mkdir -p /etc/apt/keyrings
 sudo curl -fsSL ${baseUrl}/apt-key.asc -o /etc/apt/keyrings/${source.id}.asc`;
 
-const sourceCommand = `echo "deb [signed-by=/etc/apt/keyrings/${source.id}.asc] ${baseUrl} ${source.suite} ${source.component}" \\
+const sourceCommand = `echo "deb [signed-by=/etc/apt/keyrings/${source.id}.asc arch=${source.arch}] ${baseUrl} ${source.suite} ${source.component}" \\
   | sudo tee /etc/apt/sources.list.d/${source.id}.list`;
 
 const installCommand = `sudo apt-get update

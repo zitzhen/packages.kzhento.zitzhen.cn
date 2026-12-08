@@ -7,8 +7,8 @@
  */
 
 export const strings = {
-  siteName: 'ZGS Packages',
-  tagline: 'Browse the packages published by ZGS',
+  siteName: 'KzhenTo Packages',
+  tagline: 'Browse the packages published by KzhenTo',
 
   nav: {
     home: 'Home',
@@ -27,7 +27,7 @@ export const strings = {
   searchResultsFor: 'Results for',
 
   home: {
-    title: 'ZGS Packages',
+    title: 'KzhenTo Packages',
     lede:
       'Every package published by this apt repository, with its dependencies, ' +
       'file list, changelog and the build it came from.',

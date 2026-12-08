@@ -8,6 +8,13 @@ data/
 # Dependencies
 node_modules/
 
+# Local npm cache (used when the user-level cache is not writable)
+.npm-cache/
+
+# Build and install logs from local runs
+.npm-ci.log
+.build.log
+
 # Local environment
 .env
 .env.*

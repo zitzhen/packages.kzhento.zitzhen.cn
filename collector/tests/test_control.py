@@ -151,12 +151,12 @@ def test_malformed_numbers_do_not_raise() -> None:
 def test_release_info_parsing(release_text: str) -> None:
     info = ReleaseInfo.from_text(release_text)
     assert info.origin == "ZIT Studio"
-    assert info.label == "ZGS"
+    assert info.label == "zhento-Software-Source"
     assert info.suite == "stable"
     assert info.codename == "stable"
     assert info.architectures == ["amd64"]
     assert info.components == ["main"]
-    assert info.date == "Thu, 03 Dec 2026 13:41:50 +0000"
+    assert info.date == "Thu, 03 Dec 2026 15:06:52 +0000"
 
 
 def test_release_info_rejects_empty_input() -> None:

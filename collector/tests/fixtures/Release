@@ -1,8 +1,8 @@
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Thu, 03 Dec 2026 13:41:50 +0000
-Description: ZGS packages
-Label: ZGS
+Date: Thu, 03 Dec 2026 15:06:52 +0000
+Description: zhento-Software-Source packages
+Label: zhento-Software-Source
 Origin: ZIT Studio
 Suite: stable

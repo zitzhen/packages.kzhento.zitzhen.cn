@@ -76,7 +76,7 @@ export interface SourceRecord {
 /** The generated summary document. */
 export interface Summary {
   generatedAt: string;
-  site: { title: string; baseUrl: string; locale: string };
+  site: { title: string; baseUrl: string; locale: string; buildRepository?: string };
   sources: SourceRecord[];
   packages: PackageRecord[];
 }

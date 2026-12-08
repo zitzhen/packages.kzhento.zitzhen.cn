@@ -1,9 +1,15 @@
-# packages.apt.zitzhen.cn
+# packages.kzhento.zitzhen.cn
 
 A browsable front end for the apt repository published at
-<https://apt.zitzhen.cn>, in the spirit of packages.ubuntu.com: every package
-gets a page with its metadata, dependencies, file list, changelog, and the build
-it came from.
+<https://apt.kzhento.zitzhen.cn>, in the spirit of packages.ubuntu.com: every
+package gets a page with its metadata, dependencies, file list, changelog, and
+the build it came from.
+
+The repository itself is built by
+[zitzhen/kzhento-Software-Source](https://github.com/zitzhen/kzhento-Software-Source),
+a KzhenTo fork of `zhento-Software-Source`. That project reads `Software.list`,
+builds an `amd64` `.deb` from every upstream GitHub project it names, publishes
+the apt indexes, and archives one build log per package.
 
 The site is fully static. Nothing is queried at request time, and there is no
 server to run.
@@ -11,7 +17,7 @@ server to run.
 ## How it works
 
 ```
-apt.zitzhen.cn/dists/stable/main/binary-amd64/Packages
+apt.kzhento.zitzhen.cn/dists/stable/main/binary-amd64/Packages
         │
         ├─→ collector/collect.py ──→ data/packages.json
         │            │            └─→ data/details/<source>/<name>.json
@@ -72,7 +78,11 @@ node scripts/check-links.mjs   # every internal link resolves
 without deleting its configuration.
 
 Adding a second repository needs no code change: the routes are already
-`/<suite>/<package>/`, and every record carries its source.
+`/<suite>/<package>/`, and every record carries its source. The site describes
+one repository today — KzhenTo's `stable`/`main`/`amd64` suite at
+`https://apt.kzhento.zitzhen.cn`, signed with key
+`36A6C7EDED83B296BBBC34F874F53477AD7D8AE5` (`apt-key.asc` at the repository
+root).
 
 ## Deploying
 

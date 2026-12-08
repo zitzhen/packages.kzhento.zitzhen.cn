@@ -53,7 +53,7 @@ from debfile import (  # noqa: E402
 from debversion import DebVersion  # noqa: E402
 from logs import BuildRecord, collect_build_records  # noqa: E402
 
-USER_AGENT = "packages.apt.zitzhen.cn collector (+https://packages.apt.zitzhen.cn)"
+USER_AGENT = "packages.kzhento.zitzhen.cn collector (+https://packages.kzhento.zitzhen.cn)"
 RETRY_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 2.0
 DOWNLOAD_TIMEOUT = 120.0
@@ -460,6 +460,9 @@ def collect(
                 "title": site.get("title", "Packages"),
                 "baseUrl": site.get("baseUrl", ""),
                 "locale": site.get("locale", "en"),
+                # Not used for rendering metadata: it lets the about page link
+                # back to the repository that actually builds these packages.
+                "buildRepository": site.get("buildRepository", ""),
             },
             "sources": source_records,
             "packages": all_packages,
